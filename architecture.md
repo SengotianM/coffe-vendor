@@ -21,11 +21,12 @@ Coffee Vendor is an Android application for ordering beverages in an office/ente
 ```
 com.coffevendor/
 ├── data/
-│   ├── local/          # Room entities, DAOs, Database
-│   ├── model/          # Domain models (User, Beverage, Order, etc.)
-│   └── remote/         # Supabase REST client + Repository
+│   ├── local/          # Room entities, DAOs, Database (v5)
+│   ├── model/          # Domain models (User, Beverage, Order, Boardroom, CreateOrderRequest)
+│   └── remote/         # Supabase REST client (SupabaseClient) + Repository
 ├── di/                 # Hilt dependency injection modules
-├── service/            # OrderWebSocketService (OkHttp WebSocket)
+├── service/            # OrderWebSocketService (OkHttp WebSocket), FCMService
+├── receiver/           # BootReceiver (restart WebSocket on reboot)
 ├── ui/
 │   ├── auth/           # LoginScreen, SignUpScreen
 │   ├── beverages/      # BeveragePickerScreen (customer)

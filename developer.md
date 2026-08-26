@@ -117,4 +117,4 @@ Local mirror with Room `UserEntity`.
 ## Git Workflow
 - `master` = primary branch
 - `main` = mirror (push with `git push origin master:main`)
-- Tags: `v1.1.0` through `v1.8.0`
+- Tags: `v1.1.0` through `v1.11.0`

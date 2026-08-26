@@ -6,12 +6,14 @@ A complete Android beverage ordering application for office environments, featur
 
 - **Language & UI:** Kotlin + Jetpack Compose + Material 3
 - **Local Storage:** Room Database (SQLite) with migrations
+- **Remote Storage:** Supabase (PostgreSQL) via REST API
 - **Dependency Injection:** Hilt
 - **Architecture:** MVVM (ViewModel + StateFlow)
+- **Authentication:** Custom JWT (HMAC-SHA256) with access + refresh tokens
 - **Image Loading:** Coil
 - **Biometric Auth:** AndroidX Biometric
 - **Push Notifications:** Firebase Cloud Messaging
-- **Real-time:** WebSocket support (foreground service)
+- **Real-time:** OkHttp WebSocket (foreground service)
 
 ## Project Structure
 
@@ -25,19 +27,19 @@ app/src/main/java/com/coffevendor/
 │   │   ├── Beverage.kt                    # Beverage, BeverageCategory, SugarOption, BeverageData
 │   │   ├── Order.kt                       # Order, OrderStatus, LocationType, RecurrenceType
 │   │   ├── User.kt                        # User, UserRole, SignUpRequest, LoginRequest
-│   │   └── ApiModels.kt                   # CreateOrderRequest, Boardroom, etc.
+│   │   ├── Boardroom.kt                   # Boardroom location data
+│   │   └── CreateOrderRequest.kt          # Order request payload
 │   ├── local/
 │   │   ├── Entities.kt                    # BeverageEntity, OrderEntity + mappers
 │   │   ├── UserEntity.kt                  # UserEntity + mappers
 │   │   ├── Daos.kt                        # BeverageDao, OrderDao
 │   │   ├── UserDao.kt                     # UserDao
-│   │   └── CoffeeDatabase.kt             # Room DB (v4)
+│   │   └── CoffeeDatabase.kt             # Room DB (v5)
 │   └── remote/
-│       ├── ApiClient.kt                   # Retrofit singleton
-│       ├── CoffeeApiService.kt            # REST API interface
-│       └── WebSocketClient.kt            # WebSocket client
+│       ├── SupabaseClient.kt              # OkHttp REST client for Supabase
+│       └── SupabaseRepository.kt          # Auth, CRUD operations, data sync
 │
-├── di/AppModule.kt                        # Hilt module (DB, DAOs, API)
+├── di/AppModule.kt                        # Hilt module (DB, DAOs, Repository)
 │
 ├── service/
 │   ├── OrderWebSocketService.kt           # Foreground WS service + wake lock
@@ -53,6 +55,8 @@ app/src/main/java/com/coffevendor/
 │   │   └── DashboardScreen.kt             # Customer order list + status
 │   ├── beverages/
 │   │   └── BeveragePickerScreen.kt        # Beverage grid with sugar filter
+│   ├── icons/
+│   │   └── AppIcons.kt                    # Custom Material icons
 │   ├── orderconfig/
 │   │   ├── OrderConfigScreen.kt           # Delivery configuration
 │   │   └── OrderConfigViewModel.kt        # Network order placement
@@ -62,7 +66,9 @@ app/src/main/java/com/coffevendor/
 │       ├── VendorDashboardScreen.kt       # Vendor order management
 │       └── BeverageManageScreen.kt        # Beverage CRUD for vendor
 │
-└── util/BiometricHelper.kt                # BiometricPrompt wrapper
+└── util/
+    ├── BiometricHelper.kt                # BiometricPrompt wrapper
+    └── JwtManager.kt                      # JWT token generation, validation, refresh
 ```
 
 ## Features
@@ -107,15 +113,15 @@ DASHBOARD                  VENDOR_DASHBOARD
 
 ## Database
 
-Room Database `coffee_vendor_db` (version 4) with 3 tables:
+Room Database `coffee_vendor_db` (version 5) with 3 tables:
 
 | Table | Purpose |
 |-------|---------|
-| `users` | Customer & vendor accounts with role, biometric, favorites |
+| `users` | Customer & vendor accounts with role, biometric, favorites, JWT tokens |
 | `beverages` | Beverage catalog with availability |
 | `orders` | Order records with status, location, recurrence |
 
-**Migrations:** v1→v2 (users table), v2→v3 (userId on orders), v3→v4 (role on users + seed vendor)
+**Migrations:** v1→v2 (users table), v2→v3 (userId on orders), v3→v4 (role on users + seed vendor), v4→v5 (token columns for JWT auth)
 
 ## Setup
 
@@ -158,11 +164,17 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 
 ## Tags
 
-- `v1.1.0` — Beverages + logos
-- `v1.2.0` — Auth + settings
-- `v1.3.0` — Biometric login toggle
-- `v1.4.0` — Dashboard + order flow
-- `v1.5.0` — Vendor role + dashboard + beverage management
+- `v1.1.0` — Initial project: beverages, dashboard, order flow, vendor role
+- `v1.2.0` — Room DB migrations (users, userId, role)
+- `v1.3.0` — User registration test suite, toast feedback
+- `v1.4.0` — R8 minification, custom icons, inlined WebSocket
+- `v1.5.0` — Replaced Retrofit/SDK with direct OkHttp REST calls
+- `v1.6.0` — Full remote sync (settings, orders, beverages to Supabase)
+- `v1.7.0` — Supabase tables created, seed data, end-to-end verification
+- `v1.8.0` — JWT authentication, token refresh, backstack fix, tests
+- `v1.9.0` — (see changelog)
+- `v1.10.0` — (see changelog)
+- `v1.11.0` — (see changelog)
 
 ## License
 
