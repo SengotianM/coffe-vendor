@@ -113,7 +113,6 @@ class SupabaseRepository @Inject constructor(
             if (remotePw == password) {
                 val tokens = JwtManager.generateTokenPair(userId)
                 val user = User(
-                    id = obj.optString("id", userId),
                     userId = userId,
                     username = obj.optString("username", userId),
                     empId = obj.optString("emp_id", ""),
@@ -170,7 +169,6 @@ class SupabaseRepository @Inject constructor(
     ): Boolean = withContext(Dispatchers.IO) {
         try {
             val body = JSONObject().apply {
-                put("id", userId)
                 put("user_id", userId)
                 put("username", username)
                 put("emp_id", empId)
@@ -185,7 +183,6 @@ class SupabaseRepository @Inject constructor(
             client.insert("users", body.toString())
 
             val user = User(
-                id = userId,
                 userId = userId,
                 username = username,
                 empId = empId,

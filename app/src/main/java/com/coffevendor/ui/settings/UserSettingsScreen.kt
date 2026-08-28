@@ -76,7 +76,7 @@ class SettingsViewModel @Inject constructor(
     fun toggleBiometric(enabled: Boolean) {
         viewModelScope.launch {
             val user = _currentUser.value ?: return@launch
-            userDao.updateBiometricStatus(user.id, enabled)
+            userDao.updateBiometricStatus(user.userId, enabled)
             repository.updateBiometricStatus(user.userId, enabled)
             _biometricEnabled.value = enabled
             _currentUser.value = user.copy(isBiometricEnabled = enabled)
@@ -93,7 +93,7 @@ class SettingsViewModel @Inject constructor(
                 currentFavorites.add(beverageId)
             }
             _favorites.value = currentFavorites
-            userDao.updateFavorites(user.id, currentFavorites.joinToString(","))
+            userDao.updateFavorites(user.userId, currentFavorites.joinToString(","))
             repository.updateFavorites(user.userId, currentFavorites)
         }
     }
@@ -101,7 +101,7 @@ class SettingsViewModel @Inject constructor(
     fun updatePhoto(uri: Uri) {
         viewModelScope.launch {
             val user = _currentUser.value ?: return@launch
-            userDao.updatePhoto(user.id, uri.toString())
+            userDao.updatePhoto(user.userId, uri.toString())
             repository.updatePhoto(user.userId, uri.toString())
             _currentUser.value = user.copy(photoUri = uri.toString())
         }
@@ -110,7 +110,7 @@ class SettingsViewModel @Inject constructor(
     fun logout() {
         viewModelScope.launch {
             val user = _currentUser.value ?: return@launch
-            userDao.updateLoginStatus(user.id, false)
+            userDao.updateLoginStatus(user.userId, false)
             repository.clearTokens(user.userId)
             _currentUser.value = null
         }

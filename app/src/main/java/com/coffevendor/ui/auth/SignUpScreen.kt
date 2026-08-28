@@ -131,7 +131,6 @@ class SignUpViewModel @Inject constructor(
             }
 
             val user = User(
-                id = System.currentTimeMillis().toString(),
                 userId = userId,
                 username = username,
                 empId = empId,

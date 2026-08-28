@@ -53,17 +53,22 @@ class DashboardViewModel @Inject constructor(
     private val _username = MutableStateFlow("")
     val username: StateFlow<String> = _username.asStateFlow()
 
+    private val _seatNumber = MutableStateFlow("")
+    val seatNumber: StateFlow<String> = _seatNumber.asStateFlow()
+
     init {
         loadOrders()
         syncFromRemote()
-        loadUsername()
+        loadUserInfo()
     }
 
-    private fun loadUsername() {
+    private fun loadUserInfo() {
         viewModelScope.launch {
             val user = userDao.getLoggedInUser()
             if (user != null) {
-                _username.value = user.toDomain().username
+                val domain = user.toDomain()
+                _username.value = domain.username
+                _seatNumber.value = domain.seatNumber
             }
         }
     }
@@ -114,6 +119,7 @@ fun DashboardScreen(
 ) {
     val orders by dashboardViewModel.orders.collectAsState()
     val username by dashboardViewModel.username.collectAsState()
+    val seatNumber by dashboardViewModel.seatNumber.collectAsState()
 
     Scaffold(
         topBar = {
@@ -159,6 +165,14 @@ fun DashboardScreen(
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
+                    if (seatNumber.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Cabin: $seatNumber",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Your beverage orders",

@@ -71,8 +71,8 @@ CREATE POLICY "Allow all access" ON beverages FOR ALL USING (true) WITH CHECK (t
 CREATE POLICY "Allow all access" ON orders FOR ALL USING (true) WITH CHECK (true);
 
 -- 5. SEED DEFAULT VENDOR
-INSERT INTO users (id, user_id, username, emp_id, seat_number, mobile_number, password, photo_uri, favorite_beverages, is_biometric_enabled, is_logged_in, role, access_token, refresh_token, access_token_expiry, refresh_token_expiry)
-VALUES ('vendor_001', 'vendor', 'Coffee Vendor', 'V001', 'Counter-1', '0000000000', '1234', NULL, '', false, false, 'VENDOR', '', '', 0, 0)
+INSERT INTO users (user_id, username, emp_id, seat_number, mobile_number, password, photo_uri, favorite_beverages, is_biometric_enabled, is_logged_in, role, access_token, refresh_token, access_token_expiry, refresh_token_expiry)
+VALUES ('vendor', 'Coffee Vendor', 'V001', 'Counter-1', '0000000000', '1234', NULL, '', false, false, 'VENDOR', '', '', 0, 0)
 ON CONFLICT (user_id) DO NOTHING;
 
 -- 6. SEED 8 BEVERAGES

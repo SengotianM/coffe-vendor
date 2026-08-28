@@ -4,9 +4,11 @@ import androidx.room.*
 import com.coffevendor.data.model.User
 import com.coffevendor.data.model.UserRole
 
-@Entity(tableName = "users")
+@Entity(
+    tableName = "users",
+    primaryKeys = ["userId", "seatNumber"]
+)
 data class UserEntity(
-    @PrimaryKey val id: String,
     val userId: String,
     val username: String,
     val empId: String,
@@ -25,7 +27,6 @@ data class UserEntity(
 )
 
 fun User.toEntity(): UserEntity = UserEntity(
-    id = id,
     userId = userId,
     username = username,
     empId = empId,
@@ -44,7 +45,6 @@ fun User.toEntity(): UserEntity = UserEntity(
 )
 
 fun UserEntity.toDomain(): User = User(
-    id = id,
     userId = userId,
     username = username,
     empId = empId,

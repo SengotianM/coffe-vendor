@@ -63,7 +63,6 @@ class UserRegistrationTest {
     @Test
     fun `user creation with all required fields succeeds`() {
         val user = User(
-            id = "1",
             userId = "user123",
             username = "John Doe",
             empId = "E001",
@@ -84,7 +83,6 @@ class UserRegistrationTest {
     @Test
     fun `user defaults to CUSTOMER role`() {
         val user = User(
-            id = "1",
             userId = "user123",
             username = "John",
             empId = "E001",
@@ -98,7 +96,6 @@ class UserRegistrationTest {
     @Test
     fun `user can be created with VENDOR role`() {
         val user = User(
-            id = "1",
             userId = "vendor1",
             username = "Vendor Admin",
             empId = "V001",
@@ -113,11 +110,11 @@ class UserRegistrationTest {
     @Test
     fun `duplicate userId detection via equality`() {
         val user1 = User(
-            id = "1", userId = "user123", username = "John",
+            userId = "user123", username = "John",
             empId = "E001", seatNumber = "D1", mobileNumber = "123", password = "pass"
         )
         val user2 = User(
-            id = "2", userId = "user123", username = "Jane",
+            userId = "user123", username = "Jane",
             empId = "E002", seatNumber = "D2", mobileNumber = "456", password = "pass"
         )
         assertEquals(user1.userId, user2.userId)
