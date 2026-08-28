@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [BeverageEntity::class, OrderEntity::class, UserEntity::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class CoffeeDatabase : RoomDatabase() {

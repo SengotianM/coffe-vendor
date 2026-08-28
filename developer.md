@@ -111,7 +111,7 @@ is_logged_in, role, access_token, refresh_token,
 access_token_expiry, refresh_token_expiry
 ```
 
-### Room `users` table (same columns)
+### Room `users` table (composite PK: userId + seatNumber)
 Local mirror with Room `UserEntity`.
 
 ## Git Workflow

@@ -113,15 +113,15 @@ DASHBOARD                  VENDOR_DASHBOARD
 
 ## Database
 
-Room Database `coffee_vendor_db` (version 5) with 3 tables:
+Room Database `coffee_vendor_db` (version 6) with 3 tables:
 
 | Table | Purpose |
 |-------|---------|
-| `users` | Customer & vendor accounts with role, biometric, favorites, JWT tokens |
+| `users` | Customer & vendor accounts with composite PK (userId + seatNumber), role, biometric, favorites, JWT tokens |
 | `beverages` | Beverage catalog with availability |
 | `orders` | Order records with status, location, recurrence |
 
-**Migrations:** v1→v2 (users table), v2→v3 (userId on orders), v3→v4 (role on users + seed vendor), v4→v5 (token columns for JWT auth)
+**Migrations:** v1→v2 (users table), v2→v3 (userId on orders), v3→v4 (role on users + seed vendor), v4→v5 (token columns for JWT auth), v5→v6 (composite PK on users: userId + seatNumber)
 
 ## Setup
 

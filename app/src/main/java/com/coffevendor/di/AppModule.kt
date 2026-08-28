@@ -51,8 +51,8 @@ object AppModule {
         override fun migrate(database: SupportSQLiteDatabase) {
             database.execSQL("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'CUSTOMER'")
             database.execSQL("""
-                INSERT OR IGNORE INTO users (id, userId, username, empId, seatNumber, mobileNumber, password, photoUri, favoriteBeverages, isBiometricEnabled, isLoggedIn, role, accessToken, refreshToken, accessTokenExpiry, refreshTokenExpiry)
-                VALUES ('vendor_001', 'vendor', 'Coffee Vendor', 'V001', 'Counter-1', '0000000000', '1234', NULL, '', 0, 0, 'VENDOR', '', '', 0, 0)
+                INSERT OR IGNORE INTO users (userId, username, empId, seatNumber, mobileNumber, password, photoUri, favoriteBeverages, isBiometricEnabled, isLoggedIn, role, accessToken, refreshToken, accessTokenExpiry, refreshTokenExpiry)
+                VALUES ('vendor', 'Coffee Vendor', 'V001', 'Counter-1', '0000000000', '1234', NULL, '', 0, 0, 'VENDOR', '', '', 0, 0)
             """.trimIndent())
         }
     }
@@ -66,6 +66,38 @@ object AppModule {
         }
     }
 
+    private val MIGRATION_5_6 = object : Migration(5, 6) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL("""
+                CREATE TABLE IF NOT EXISTS users_new (
+                    userId TEXT NOT NULL,
+                    username TEXT NOT NULL,
+                    empId TEXT NOT NULL,
+                    seatNumber TEXT NOT NULL,
+                    mobileNumber TEXT NOT NULL,
+                    password TEXT NOT NULL,
+                    photoUri TEXT,
+                    favoriteBeverages TEXT NOT NULL DEFAULT '',
+                    isBiometricEnabled INTEGER NOT NULL DEFAULT 0,
+                    isLoggedIn INTEGER NOT NULL DEFAULT 0,
+                    role TEXT NOT NULL DEFAULT 'CUSTOMER',
+                    accessToken TEXT NOT NULL DEFAULT '',
+                    refreshToken TEXT NOT NULL DEFAULT '',
+                    accessTokenExpiry INTEGER NOT NULL DEFAULT 0,
+                    refreshTokenExpiry INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(userId, seatNumber)
+                )
+            """.trimIndent())
+            database.execSQL("""
+                INSERT INTO users_new (userId, username, empId, seatNumber, mobileNumber, password, photoUri, favoriteBeverages, isBiometricEnabled, isLoggedIn, role, accessToken, refreshToken, accessTokenExpiry, refreshTokenExpiry)
+                SELECT userId, username, empId, seatNumber, mobileNumber, password, photoUri, favoriteBeverages, isBiometricEnabled, isLoggedIn, role, accessToken, refreshToken, accessTokenExpiry, refreshTokenExpiry
+                FROM users
+            """.trimIndent())
+            database.execSQL("DROP TABLE users")
+            database.execSQL("ALTER TABLE users_new RENAME TO users")
+        }
+    }
+
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): CoffeeDatabase {
@@ -74,13 +106,13 @@ object AppModule {
             CoffeeDatabase::class.java,
             "coffee_vendor_db"
         )
-        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
         .addCallback(object : RoomDatabase.Callback() {
             override fun onCreate(db: SupportSQLiteDatabase) {
                 super.onCreate(db)
                 db.execSQL("""
-                    INSERT OR IGNORE INTO users (id, userId, username, empId, seatNumber, mobileNumber, password, photoUri, favoriteBeverages, isBiometricEnabled, isLoggedIn, role, accessToken, refreshToken, accessTokenExpiry, refreshTokenExpiry)
-                    VALUES ('vendor_001', 'vendor', 'Coffee Vendor', 'V001', 'Counter-1', '0000000000', '1234', NULL, '', 0, 0, 'VENDOR', '', '', 0, 0)
+                    INSERT OR IGNORE INTO users (userId, username, empId, seatNumber, mobileNumber, password, photoUri, favoriteBeverages, isBiometricEnabled, isLoggedIn, role, accessToken, refreshToken, accessTokenExpiry, refreshTokenExpiry)
+                    VALUES ('vendor', 'Coffee Vendor', 'V001', 'Counter-1', '0000000000', '1234', NULL, '', 0, 0, 'VENDOR', '', '', 0, 0)
                 """.trimIndent())
             }
         })

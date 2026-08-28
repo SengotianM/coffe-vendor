@@ -6,9 +6,6 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface UserDao {
 
-    @Query("SELECT * FROM users WHERE id = :id")
-    suspend fun getUserById(id: String): UserEntity?
-
     @Query("SELECT * FROM users WHERE userId = :userId LIMIT 1")
     suspend fun getUserByUserId(userId: String): UserEntity?
 
@@ -27,17 +24,17 @@ interface UserDao {
     @Update
     suspend fun update(user: UserEntity)
 
-    @Query("UPDATE users SET isLoggedIn = :isLoggedIn WHERE id = :id")
-    suspend fun updateLoginStatus(id: String, isLoggedIn: Boolean)
+    @Query("UPDATE users SET isLoggedIn = :isLoggedIn WHERE userId = :userId")
+    suspend fun updateLoginStatus(userId: String, isLoggedIn: Boolean)
 
-    @Query("UPDATE users SET isBiometricEnabled = :enabled WHERE id = :id")
-    suspend fun updateBiometricStatus(id: String, enabled: Boolean)
+    @Query("UPDATE users SET isBiometricEnabled = :enabled WHERE userId = :userId")
+    suspend fun updateBiometricStatus(userId: String, enabled: Boolean)
 
-    @Query("UPDATE users SET photoUri = :photoUri WHERE id = :id")
-    suspend fun updatePhoto(id: String, photoUri: String)
+    @Query("UPDATE users SET photoUri = :photoUri WHERE userId = :userId")
+    suspend fun updatePhoto(userId: String, photoUri: String)
 
-    @Query("UPDATE users SET favoriteBeverages = :favorites WHERE id = :id")
-    suspend fun updateFavorites(id: String, favorites: String)
+    @Query("UPDATE users SET favoriteBeverages = :favorites WHERE userId = :userId")
+    suspend fun updateFavorites(userId: String, favorites: String)
 
     @Query("UPDATE users SET accessToken = :accessToken, accessTokenExpiry = :accessTokenExpiry WHERE userId = :userId")
     suspend fun updateTokens(userId: String, accessToken: String, accessTokenExpiry: Long)
